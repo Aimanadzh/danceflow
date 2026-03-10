@@ -35,6 +35,7 @@ export async function POST(req: NextRequest) {
     city?: string;
     address?: string;
     description?: string;
+    dance_style?: string;
   };
   try {
     body = await req.json();
@@ -45,7 +46,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const { name, date, start_time, end_time, city, address, description } = body;
+  const { name, date, start_time, end_time, city, address, description, dance_style } = body;
   if (!name || !date || !start_time || !end_time || !city || !address || !description) {
     return NextResponse.json(
       { success: false, error: "Missing required fields." },
@@ -62,6 +63,7 @@ export async function POST(req: NextRequest) {
     city,
     address,
     description,
+    dance_style: dance_style ?? null,
   });
 
   if (error) {

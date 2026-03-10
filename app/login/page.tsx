@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { supabase } from "@/lib/supabaseClient";
 import type { Role } from "@/types/database";
 
 const ROLE_REDIRECTS: Record<Role, string> = {
@@ -29,7 +28,6 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      // 1. Sign in via API route
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -42,32 +40,12 @@ export default function LoginPage() {
         return;
       }
 
-      const session = data.session;
-
-      // 2. Persist session for use by other pages
+      const { session, role, profile_id, dance_style } = data;
       localStorage.setItem("session", JSON.stringify(session));
-
-      // 3. Activate the session on the client so the profile query is
-      //    sent as an authenticated request (required by RLS policy)
-      await supabase.auth.setSession({
-        access_token: session.access_token,
-        refresh_token: session.refresh_token,
-      });
-
-      // 4. Fetch profile to determine role-based redirect
-      const { data: profile, error: profileError } = await supabase
-        .from("profiles")
-        .select("role")
-        .eq("user_id", session.user.id)
-        .single();
-
-      if (profileError || !profile) {
-        setError("Could not load your profile. Please try again.");
-        return;
-      }
-
-      // 5. Redirect based on role
-      router.push(ROLE_REDIRECTS[profile.role as Role]);
+      localStorage.setItem("role", role);
+      localStorage.setItem("profile_id", profile_id);
+      localStorage.setItem("dance_style", dance_style ?? "");
+      router.push(ROLE_REDIRECTS[role as Role]);
     } catch {
       setError("Something went wrong. Please try again.");
     } finally {
@@ -76,22 +54,16 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
-      <div className="w-full max-w-md">
+    <div className="min-h-screen flex items-center justify-center px-4">
+      <div className="w-full max-w-md animate-fade-up">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">DanceFlow</h1>
-          <p className="mt-2 text-gray-500">Log in to your account</p>
+          <h1 className="text-4xl font-bold neon-text">DanceFlow</h1>
+          <p className="mt-2 text-gray-400 text-sm">Log in to your account</p>
         </div>
 
-        <form
-          onSubmit={handleSubmit}
-          className="bg-white rounded-2xl shadow-sm border border-gray-200 p-8 space-y-5"
-        >
-          {/* Email */}
+        <form onSubmit={handleSubmit} className="glass p-8 space-y-5">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Email
-            </label>
+            <label className="label-dark">Email</label>
             <input
               type="email"
               name="email"
@@ -99,15 +71,12 @@ export default function LoginPage() {
               onChange={handleChange}
               required
               placeholder="jane@example.com"
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+              className="input-dark"
             />
           </div>
 
-          {/* Password */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Password
-            </label>
+            <label className="label-dark">Password</label>
             <input
               type="password"
               name="password"
@@ -115,30 +84,24 @@ export default function LoginPage() {
               onChange={handleChange}
               required
               placeholder="Your password"
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+              className="input-dark"
             />
           </div>
 
-          {/* Error */}
           {error && (
-            <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+            <p className="text-sm text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2">
               {error}
             </p>
           )}
 
-          {/* Submit */}
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white text-sm font-medium rounded-lg transition-colors"
-          >
+          <button type="submit" disabled={loading} className="neon-btn w-full py-2.5 text-sm">
             {loading ? "Logging in…" : "Log in"}
           </button>
         </form>
 
         <p className="text-center text-sm text-gray-500 mt-6">
           Don&apos;t have an account?{" "}
-          <Link href="/register" className="text-indigo-600 hover:underline font-medium">
+          <Link href="/register" className="text-purple-400 hover:text-purple-300 font-medium">
             Create one
           </Link>
         </p>

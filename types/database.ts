@@ -21,6 +21,7 @@ export interface Competition {
   city: string;
   address: string;
   description: string;
+  dance_style: string | null;
   created_at: string;
 }
 

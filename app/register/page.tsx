@@ -24,9 +24,7 @@ export default function RegisterPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  function handleChange(
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
-  ) {
+  function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   }
 
@@ -67,22 +65,16 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
-      <div className="w-full max-w-md">
+    <div className="min-h-screen flex items-center justify-center px-4 py-12">
+      <div className="w-full max-w-md animate-fade-up">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">DanceFlow</h1>
-          <p className="mt-2 text-gray-500">Create your account</p>
+          <h1 className="text-4xl font-bold neon-text">DanceFlow</h1>
+          <p className="mt-2 text-gray-400 text-sm">Create your account</p>
         </div>
 
-        <form
-          onSubmit={handleSubmit}
-          className="bg-white rounded-2xl shadow-sm border border-gray-200 p-8 space-y-5"
-        >
-          {/* Name */}
+        <form onSubmit={handleSubmit} className="glass p-8 space-y-5">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Full name
-            </label>
+            <label className="label-dark">Full name</label>
             <input
               type="text"
               name="name"
@@ -90,15 +82,12 @@ export default function RegisterPage() {
               onChange={handleChange}
               required
               placeholder="Jane Smith"
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+              className="input-dark"
             />
           </div>
 
-          {/* Email */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Email
-            </label>
+            <label className="label-dark">Email</label>
             <input
               type="email"
               name="email"
@@ -106,15 +95,12 @@ export default function RegisterPage() {
               onChange={handleChange}
               required
               placeholder="jane@example.com"
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+              className="input-dark"
             />
           </div>
 
-          {/* Password */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Password
-            </label>
+            <label className="label-dark">Password</label>
             <input
               type="password"
               name="password"
@@ -123,21 +109,18 @@ export default function RegisterPage() {
               required
               minLength={6}
               placeholder="At least 6 characters"
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+              className="input-dark"
             />
           </div>
 
-          {/* Role */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              I am a…
-            </label>
+            <label className="label-dark">I am a…</label>
             <select
               name="role"
               value={form.role}
               onChange={handleChange}
               required
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent bg-white"
+              className="input-dark"
             >
               <option value="" disabled>
                 Select a role
@@ -150,12 +133,11 @@ export default function RegisterPage() {
             </select>
           </div>
 
-          {/* Dance style — dancer only */}
           {form.role === "dancer" && (
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="label-dark">
                 Dance style{" "}
-                <span className="text-gray-400 font-normal">(optional)</span>
+                <span className="text-white/30 font-normal">(optional)</span>
               </label>
               <input
                 type="text"
@@ -163,31 +145,25 @@ export default function RegisterPage() {
                 value={form.dance_style}
                 onChange={handleChange}
                 placeholder="e.g. Hip-hop, Ballet, Salsa"
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                className="input-dark"
               />
             </div>
           )}
 
-          {/* Error */}
           {error && (
-            <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+            <p className="text-sm text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2">
               {error}
             </p>
           )}
 
-          {/* Submit */}
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white text-sm font-medium rounded-lg transition-colors"
-          >
+          <button type="submit" disabled={loading} className="neon-btn w-full py-2.5 text-sm">
             {loading ? "Creating account…" : "Create account"}
           </button>
         </form>
 
         <p className="text-center text-sm text-gray-500 mt-6">
           Already have an account?{" "}
-          <Link href="/login" className="text-indigo-600 hover:underline font-medium">
+          <Link href="/login" className="text-purple-400 hover:text-purple-300 font-medium">
             Log in
           </Link>
         </p>

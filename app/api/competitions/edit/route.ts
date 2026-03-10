@@ -36,6 +36,7 @@ export async function POST(req: NextRequest) {
     city?: string;
     address?: string;
     description?: string;
+    dance_style?: string;
   };
   try {
     body = await req.json();
@@ -77,7 +78,7 @@ export async function POST(req: NextRequest) {
 
   // Only update fields that were provided
   const updates: Record<string, unknown> = {};
-  for (const key of ["name", "date", "start_time", "end_time", "city", "address", "description"] as const) {
+  for (const key of ["name", "date", "start_time", "end_time", "city", "address", "description", "dance_style"] as const) {
     if (fields[key] !== undefined) updates[key] = fields[key];
   }
 
