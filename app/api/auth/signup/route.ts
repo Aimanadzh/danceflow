@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { supabaseAdmin } from "@/lib/supabaseClient";
+import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import type { Role } from "@/types/database";
 
 const VALID_ROLES: Role[] = ["dancer", "organizer", "studio_owner"];

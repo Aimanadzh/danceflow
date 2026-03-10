@@ -1,4 +1,4 @@
-import { supabaseAdmin } from "./supabaseClient";
+import { supabaseAdmin } from "./supabaseAdmin";
 
 /**
  * Extracts and validates the Bearer JWT from the Authorization header.
