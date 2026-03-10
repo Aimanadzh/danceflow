@@ -59,7 +59,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const room = slot.studio_rooms as { owner_id: string } | null;
+  const room = slot.studio_rooms as unknown as { owner_id: string } | null;
   if (!room || room.owner_id !== profile.id) {
     return NextResponse.json(
       { success: false, error: "Forbidden." },

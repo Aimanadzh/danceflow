@@ -73,7 +73,7 @@ export async function POST(req: NextRequest) {
   // Conflict rule: A.start_time < B.end_time AND A.end_time > B.start_time
   // Touching times (e.g. 10:00–12:00 and 12:00–14:00) are NOT a conflict
   const hasConflict = (existing ?? []).some((reg) => {
-    const comp = reg.competitions as {
+    const comp = reg.competitions as unknown as {
       date: string;
       start_time: string;
       end_time: string;

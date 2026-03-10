@@ -49,7 +49,7 @@ export async function GET(req: NextRequest) {
         .order("date", { ascending: true });
 
       if (bookingData && bookingData.length > 0) {
-        const dancerIds = [...new Set(bookingData.map((b) => b.dancer_id))];
+        const dancerIds = Array.from(new Set(bookingData.map((b) => b.dancer_id)));
         const { data: profileData } = await supabaseAdmin
           .from("profiles")
           .select("id, name")
